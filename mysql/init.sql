@@ -1,0 +1,2 @@
+CREATE DATABASE IF NOT EXISTS Micro_VoitureDB;
+GRANT ALL PRIVILEGES ON Micro_VoitureDB.* TO 'tp25'@'%';

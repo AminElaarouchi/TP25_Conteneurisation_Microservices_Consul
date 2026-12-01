@@ -1,0 +1,33 @@
+server:
+  port: ${SERVER_PORT:8888}
+spring:
+  application:
+    name: gateway
+  cloud:
+    consul:
+      host: ${CONSUL_HOST:localhost}
+      port: ${CONSUL_PORT:8500}
+      discovery:
+        service-name: gateway
+        prefer-ip-address: true
+        health-check-path: /actuator/health
+        health-check-interval: 10s
+    gateway:
+      routes:
+        - id: clients
+          uri: lb://service-client
+          predicates:
+            - Path=/clients,/clients/**
+          filters:
+            - RewritePath=/clients(?<segment>/?.*), /api/client$\{segment}
+        - id: voitures
+          uri: lb://service-voiture
+          predicates:
+            - Path=/voitures,/voitures/**
+          filters:
+            - RewritePath=/voitures(?<segment>/?.*), /api/car$\{segment}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
